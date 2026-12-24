@@ -15,6 +15,12 @@ then converted **in place** into a TimescaleDB hypertable:
 
 Everything the script prints is saved to [`results/RESULTS.md`](results/RESULTS.md) and `results/results.json`.
 
+## Offline checks
+
+Run `python -m unittest` without database credentials. The [four-project report reader](https://github.com/yniantongtian-oss/ghw-tiger-cli-mcp#offline-reports) combines the saved weather, MCP, streaming and vector-search results from sibling checkouts.
+
+Run `python timing_summary.py` to compare archived query times with the plain table. Ratios above 1 indicate a shorter execution time. The report leaves ratios undefined when rounded timings are zero.
+
 ## Run it
 
 ```bash
@@ -28,8 +34,8 @@ Create a free service at <https://console.cloud.tigerdata.com> (Quickstart: <htt
 The script only needs `DATABASE_URL`; credentials are never committed (`.env` is git-ignored).
 
 ### Run from GitHub Actions
-`ci/run-live.yml` runs the demo against the live service using a `DATABASE_URL` repository secret and commits fresh results.
-Copy it to `.github/workflows/` to enable it.
+`.github/workflows/run-live.yml` runs the demo against the live service using a `DATABASE_URL` repository secret and commits fresh results.
+Use **Actions → run-against-tiger-cloud → Run workflow** to launch the existing manual workflow.
 
 ## Stack
-Tiger Cloud (TimescaleDB on PostgreSQL 17) · hypertables · hash space partitioning · columnstore compression · Python 3 · psycopg 3 · Open-Meteo data
+Tiger Cloud (TimescaleDB on PostgreSQL) · hypertables · hash space partitioning · columnstore compression · Python 3 · psycopg 3 · Open-Meteo data
